@@ -11,7 +11,7 @@ Because Rex is a framework, it can be a little confusing to know what it's typic
 `rexify Your::Module::Name --create-module`. If your Rexfile already exists, your modules will be placed inside a `lib` directory. If the Rexfile hasn't been created yet, your modules will be placed directly into the current directory.
 6. Repeat step 5 for each of your modules.
 7. Edit/create your Rexfile. For each module you added and want to access with the rex command, place `require Your::Module::Name;` at the top. Also be sure you have `use Rex` along with any `-feature` import argument [per the documenation.](https://www.rexify.org/docs/guides/feature_flags.html)  
-8. Add your tasks to the `__module__.pm` inside the last directory of each module. You can safely delete the meta.yml file. It's not needed with newer versions of Rex.
+8. Add your tasks to the `__module__.pm` automatically generated for you inside the last directory of each module. You can safely delete the meta.yml file. It's not needed with newer versions of Rex.
 9. Now, `rex <command>` can access and task from inside each of the module directories you just created.
 10. By default, you must qualify the tasks with the module name like so:
 `rex Your:Module:name:task_name`
