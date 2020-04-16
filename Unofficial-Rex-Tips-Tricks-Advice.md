@@ -11,7 +11,7 @@ Because Rex is a framework, it can be a little confusing to know what it's typic
 `rexify Your::Module::Name --create-module`
 6. Repeat step 5 for each of your modules.
 7. Edit your Rexfile. For each module you added, put `require Your::Module::Name;` for each of the modules you create.
-8. Add your tasks to the __module__.pm inside the last directory of each module. You can safely delete the meta.yml file. It's not needed with newer versions of Rex.
+8. Add your tasks to the \__module\__.pm inside the last directory of each module. You can safely delete the meta.yml file. It's not needed with newer versions of Rex.
 9. Now, `rex <command>` can access and task from inside each of the module directories you just created.
 10. By default, you must qualify the tasks with the module name like so:
 `rex Your:Module:name:task_name`
