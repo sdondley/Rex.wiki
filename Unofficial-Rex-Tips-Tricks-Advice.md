@@ -14,8 +14,6 @@ Because Rex is a framework, it can be a little confusing to know what it's typic
 8. Add your tasks to the __module__.pm inside the last directory of each module. You can safely delete the meta.yml file. It's not needed with newer versions of Rex.
 9. Now, `rex <command>` can access and task from inside each of the module directories you just created.
 10. By default, you must qualify the tasks with the module name like so:
-
 `rex Your:Module:name:task_name`
-
 Note the single colon, not double colon, between each of the path segments. Note also that when tasks are called by another task, they must also used this notation for fully qualifying a task name. 
 11. The good news is you don't have to fully qualify the task names if you are careful about avoiding namespace clashes by ensuring your tasks have unique names. To pull this off, simply remove the `package Your::Module::Name;` line form the `__module__.pm` file in each module.
