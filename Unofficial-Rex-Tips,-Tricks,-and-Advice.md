@@ -4,7 +4,7 @@
 Because Rex is a framework, it can be a little confusing to know what it's typical use case is. So let's spell it out:
 
 1. You should have one dedicated directory on your hard drive for your rex tasks.
-2. Inside this directory, you will have a file called Rexfile.
+2. Inside this directory, you will have a file called `Rexfile`.
 3. You can throw all your tasks into this one Rexfile. But don't do that because it'll probably be a huge maintenance headache as it grows insize
 4. Instead, you should create modules in your rex directory for your tasks. Each module should have a collection of related tasks. For example, you might have a module in this directory called `Local::Network::Configuration` which contain tasks related to managing your local network. You might have another directory called `Web::Servers::Mail` for administering mail servers.
 5. Create a module with the following command:
