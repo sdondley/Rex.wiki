@@ -55,29 +55,32 @@ _rex()
 {
 ...
     if [[ -z $_rex_yaml ]]; then
-        _rex_yaml=$(rex -f $HOME/rex/Rexfile -Ty 2>/dev/null)  # change 'Rexfile' to your full Rexfile path
+        ### on the following line, change 'Rexfile' to your full Rexfile path
+        _rex_yaml=$(rex -f $HOME/rex/Rexfile -Ty 2>/dev/null)  
     fi
 ...
-            if [ -f $HOME/rex/Rexfile ]; then    # change 'Rexfile' to your full Rexfile path
+            if [ -f $HOME/rex/Rexfile ]; then    ### change 'Rexfile' to your full Rexfile path
 ...
             fi
             ;;
         -E)
-            if [ -f $HOME/rex/Rexfile ]; then    # change 'Rexfile' to your full Rexfile path
+            if [ -f $HOME/rex/Rexfile ]; then    #### change 'Rexfile' to your full Rexfile path
 ...
             fi
             ;;
         -G)
-            if [ -f $HOME/rex/Rexfile ]; then    # change 'Rexfile' to your full Rexfile path
+            if [ -f $HOME/rex/Rexfile ]; then    ### change 'Rexfile' to your full Rexfile path
 ...
             fi
             ;;
 
         *)
-            if [ -f $HOME/rex/Rexfile ]; then    # change 'Rexfile' to your full Rexfile path
+            if [ -f $HOME/rex/Rexfile ]; then    ### change 'Rexfile' to your full Rexfile path
 ...
 complete -F _rex rex
-complete -F _rex r     # Add this line
+
+### Add this line
+complete -F _rex r     
 
 ...
 ```
