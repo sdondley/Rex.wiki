@@ -91,7 +91,7 @@ It's often useful to know which server a task is operating on. In the spirit of 
 
 1. In your top level Rexfile, add the following:
 ```
-our $Server;   # use uppercase to help note that this is a global variable
+our $Server;   # uses an uppercase 'S' to indicate a global variable
 
 before_task_start 'ALL' => sub {
   $Server = $_[0]->server->[0]->name;
