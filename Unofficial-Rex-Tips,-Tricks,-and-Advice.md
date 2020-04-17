@@ -82,3 +82,26 @@ complete -F _rex r     # Add this line
 ...
 ```
 3. Now save your file and open up a new bash process and you should now be able to do `r <partial_command><tab>` and perform rex bash completions from anywhere on your machine.
+
+## Tip #4: Set up a global `$Server` variable for use by all your modules
+It's often useful to know which server a task is operating on. In the spirit of DRY (don't repeat yourself), it may be worthwhile to set up a global `$Server` that you can quickly drop into your modules' logic. Here's how to do it:
+
+1. In your top level Rexfile, add the following:
+```
+our $Server;   # use uppercase to help note that this is a global variable
+
+before_task_start 'ALL' => sub {
+  $Server = $_[0]->server->[0]->name;
+};
+```
+2. Now, in each of the modules `require`d by your Rexfile, place the following at the top of the file before your tasks:
+```
+my $server;
+{
+no warnings 'once';
+$server = $main::server;
+}
+```
+3. Now you just use `$server` anywhere in your module to help control your logic.
+
+
