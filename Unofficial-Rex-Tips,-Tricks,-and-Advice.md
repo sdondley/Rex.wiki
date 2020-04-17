@@ -109,3 +109,11 @@ $server = $main::Server;  # creates a lexical (aka private) variable, `$server`,
 3. Now you can simply drop `$server` into any task.
 4. Note that when performing a task on your local machine, the `$server` variable is '&lt;local>'. 
 
+## Tip #5: Document arguments to your tasks using the `desc` function
+As most developers can bear witness, undocumented code is useless code even if you wrote it yourself. Unless you are blessed with mental superpowers, there's simply no way you are going to remember all the commands you wrote years, months, days, or even hours ago. So here's a quick hack to painlessly document your task arguments and make them easily accessible right from the command line.
+
+1. Before each task, write a simple `desc` of the task followed by the argument is takes:
+`desc 'this task does X | --domain=some.domain.com [ --quiet ]`
+2. Place optional arguments in square brackets
+3. For arguments that take values, provide a sample argument
+4. Notice the "pipe" character to help provide visual separation from the description
