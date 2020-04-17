@@ -89,7 +89,7 @@ complete -F _rex r
 ## Tip #4: Set up a global `$Server` variable for use by all your modules
 It's often useful to know which server a task is operating on. In the spirit of DRY (don't repeat yourself), it may be worthwhile to set up a global `$Server` variable containing the string value of the server's host name you are performing a task on. This beats typing `connection->server->name` over and over in your code just to get the current server's name. Here's how to do it:
 
-1. In your top-level Rexfile, add the following:
+1. In your top-level Rexfile (see Tip #1), add the following:
 ```
 our $Server;   # uses an uppercase 'S' to indicate a global variable
 
