@@ -31,4 +31,57 @@ Follow these steps to get rex's tab completion feature working on your command l
 2. Place the script into your desired location, usually in your home directory.
 3. Source the script with by running `source /path/to/script/rex-tab-completion.bash` on the command line.
 4. If desired, add the command in step 3 to your `.bashrc` file so it will be available every time you log into your shell.
-5. If you add more commands and entities to your Rexfile, type `exec bash` on the command line to update your completions. Note that you must have completed step 4 for this to work. 
+5. If you add more commands and entities to your Rexfile, type `exec bash` on the command line to update your completions. Note that you must have completed step 4 for this to work.
+
+## Tip #3: Run rex from any directory on your local machine
+Typically, you have to go to the `~/rex` directory (or to whatever directory contains a Rexfile) to issue Rex commands. Alternatively, with a little bit of bash magic, you can run your rex tasks from anywhere on the machine and even keep your bash completion. This works best when you have all your rex modules and Rexfile in a single directory as described in Tip #1.
+
+Here's how to set it up:
+
+1. First, add following function into the appropriate bash script for your system (usually .bashrc or .bash_profile) so that the function loads when you log into bash:
+```
+r () {
+  builtin cd $HOME/rex     # set this to the path where you store your Rexfile
+  rex $@
+  builtin cd $OLDPWD
+}
+```
+This function temporarily switches you to where your Rexfile is located, runs the rex command, and then hops back to the directory where you started. That's it! Now you can just type in `r <command>` from anywhere on your machine. Don't forget to resource your bash configuration to get it working.
+2. If you set up bash completion in Tip #2, you'll need to modify the completion script added in Tip #2, step 1. Modify the script so it looks like this (changes and additions are bolded):
+```
+...
+_rex()
+{
+...
+    if [[ -z $_rex_yaml ]]; then
+        _rex_yaml=$(rex -f **$HOME/rex/Rexfile** -Ty 2>/dev/null)  # change to your Rexfile path
+    fi
+...
+            if [ -f **$HOME/rex/Rexfile** ]; then    # change to your Rexfile path
+                hosts=( $(echo "$_rex_yaml" | perl -MYAML -MList::MoreUtils=uniq -E 'my $groups = Load(join "", <>)->{groups}; say $_->{name} for uniq sort map { @{ $groups->{$_} } } keys %$groups') )
+                COMPREPLY=( $( compgen -W '${hosts[@]}' -- "$cur" ) )
+            fi
+            ;;
+        -E)
+            if [ -f **$HOME/rex/Rexfile** ]; then    # change to your Rexfile path
+                envs=( $(echo "$_rex_yaml" | perl -MYAML -e 'my $envs = Load(join "", <>)->{envs}; print "$_\n" for @$envs;') )
+                COMPREPLY=( $( compgen -W '${envs[@]}' -- "$cur" ) )
+            fi
+            ;;
+        -G)
+            if [ -f **$HOME/rex/Rexfile** ]; then    # change to your Rexfile path
+                groups=( $(echo "$_rex_yaml" | perl -MYAML -e 'my $groups = Load(join "", <>)->{groups}; print "$_\n" for keys %$groups;') )
+                COMPREPLY=( $( compgen -W '${groups[@]}' -- "$cur" ) )
+            fi
+            ;;
+
+        *)
+            if [ -f **$HOME/rex/Rexfile** ]; then    # change to your Rexfile path
+                tasks=( $(echo "$_rex_yaml" | perl -MYAML -E 'my $tasks = Load(join "", <>)->{tasks}; say $_ for @$tasks;') )
+...
+} &&
+complete -F _rex rex
+**complete -F _rex r**   # Add this line
+
+...
+```
