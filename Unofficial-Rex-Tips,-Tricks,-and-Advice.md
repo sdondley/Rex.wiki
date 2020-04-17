@@ -1,7 +1,7 @@
 **Rex is a great time saver. Unfortunately, it's its documentation is rather disjointed and cryptic. This page isn't a substitute for the official documentation but tries to fill in some gaps and offer some big picture ideas and fine-grained recipes to get you productively using the Rex framework faster than you would otherwise.**
 
 ## Tip #1: Learn Rex's typical use case and set up a dedicated directory for all your Rex tasks
-Because Rex is a framework, it can be a little confusing to know what it's typical use case is. So let's spell it out:
+Because Rex is a framework, it can be a little confusing to know what it's typical use case is. The most typical, easiest use case is to have one Rexfile in a single directory and all tasks split out and grouped into modules to make them maintainable. So let's spell out how to accomplish this:
 
 1. You should have one dedicated directory on your hard drive for your rex tasks.
 2. Inside this directory, you will have a file called `Rexfile`.
