@@ -47,6 +47,7 @@ r () {
 }
 ```
 This function temporarily switches you to where your Rexfile is located, runs the rex command, and then hops back to the directory where you started. That's it! Now you can just type in `r <command>` from anywhere on your machine. Don't forget to resource your bash configuration to get it working.
+
 2. If you set up bash completion in Tip #2, you'll need to modify the completion script added in Tip #2, step 1. Carefully modify the script according to the comments below:
 ```
 ...
