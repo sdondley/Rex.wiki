@@ -47,41 +47,37 @@ r () {
 }
 ```
 This function temporarily switches you to where your Rexfile is located, runs the rex command, and then hops back to the directory where you started. That's it! Now you can just type in `r <command>` from anywhere on your machine. Don't forget to resource your bash configuration to get it working.
-2. If you set up bash completion in Tip #2, you'll need to modify the completion script added in Tip #2, step 1. Modify the script so it looks like this (changes and additions are bolded):
+2. If you set up bash completion in Tip #2, you'll need to modify the completion script added in Tip #2, step 1. Carefully modify the script according to the comments below:
 ```
 ...
 _rex()
 {
 ...
     if [[ -z $_rex_yaml ]]; then
-        _rex_yaml=$(rex -f **$HOME/rex/Rexfile** -Ty 2>/dev/null)  # change to your Rexfile path
+        _rex_yaml=$(rex -f $HOME/rex/Rexfile -Ty 2>/dev/null)  # change 'Rexfile' to your full Rexfile path
     fi
 ...
-            if [ -f **$HOME/rex/Rexfile** ]; then    # change to your Rexfile path
-                hosts=( $(echo "$_rex_yaml" | perl -MYAML -MList::MoreUtils=uniq -E 'my $groups = Load(join "", <>)->{groups}; say $_->{name} for uniq sort map { @{ $groups->{$_} } } keys %$groups') )
-                COMPREPLY=( $( compgen -W '${hosts[@]}' -- "$cur" ) )
+            if [ -f $HOME/rex/Rexfile ]; then    # change 'Rexfile' to your full Rexfile path
+...
             fi
             ;;
         -E)
-            if [ -f **$HOME/rex/Rexfile** ]; then    # change to your Rexfile path
-                envs=( $(echo "$_rex_yaml" | perl -MYAML -e 'my $envs = Load(join "", <>)->{envs}; print "$_\n" for @$envs;') )
-                COMPREPLY=( $( compgen -W '${envs[@]}' -- "$cur" ) )
+            if [ -f $HOME/rex/Rexfile ]; then    # change 'Rexfile' to your full Rexfile path
+...
             fi
             ;;
         -G)
-            if [ -f **$HOME/rex/Rexfile** ]; then    # change to your Rexfile path
-                groups=( $(echo "$_rex_yaml" | perl -MYAML -e 'my $groups = Load(join "", <>)->{groups}; print "$_\n" for keys %$groups;') )
-                COMPREPLY=( $( compgen -W '${groups[@]}' -- "$cur" ) )
+            if [ -f $HOME/rex/Rexfile ]; then    # change 'Rexfile' to your full Rexfile path
+...
             fi
             ;;
 
         *)
-            if [ -f **$HOME/rex/Rexfile** ]; then    # change to your Rexfile path
-                tasks=( $(echo "$_rex_yaml" | perl -MYAML -E 'my $tasks = Load(join "", <>)->{tasks}; say $_ for @$tasks;') )
+            if [ -f $HOME/rex/Rexfile ]; then    # change 'Rexfile' to your full Rexfile path
 ...
-} &&
 complete -F _rex rex
 **complete -F _rex r**   # Add this line
 
 ...
 ```
+3. Now save your file and open up a new bash process and you should now be able to do `r <partial_command><tab>` and perform rex bash completions from anywhere on your machine.
