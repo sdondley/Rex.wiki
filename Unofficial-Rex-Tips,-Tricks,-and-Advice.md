@@ -102,7 +102,7 @@ before_task_start 'ALL' => sub {
 my $server;
 {
 no warnings 'once';
-$server = $main::server;
+$server = $main::Server;  # creates a lexical (aka private) variable, `$server`, for convenience (less typing) 
 }
 ```
 3. Now you just use `$server` anywhere in your module to help control your logic.
