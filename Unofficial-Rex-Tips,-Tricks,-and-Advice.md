@@ -76,7 +76,7 @@ _rex()
             if [ -f $HOME/rex/Rexfile ]; then    # change 'Rexfile' to your full Rexfile path
 ...
 complete -F _rex rex
-**complete -F _rex r**   # Add this line
+complete -F _rex r     # Add this line
 
 ...
 ```
