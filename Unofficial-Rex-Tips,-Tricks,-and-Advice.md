@@ -13,10 +13,10 @@ Because Rex is a framework, it can be a little confusing to know what it's typic
 7. Edit/create your Rexfile. For each module you added and want to access with the rex command, place `require Your::Module::Name;` at the top. Also be sure you have `use Rex` along with any `-feature` import argument [per the documenation.](https://www.rexify.org/docs/guides/feature_flags.html)  
 8. Add your tasks to the `__module__.pm` automatically generated for you inside the last directory of each module. You can safely delete the meta.yml file. It's not needed with newer versions of Rex.
 9. Now, `rex <command>` can access and task from inside each of the module directories you just created.
-10. By default, you must qualify the tasks with the module name like so:
+10. By default, you must prefix alls tasks with the module name like so:
 `rex Your:Module:name:task_name`
-Note the single colon, not double colon, between each of the path segments. Note also that when tasks are called by another task, they must also used this notation for fully qualifying a task name. 
-11. The good news is you don't have to fully qualify the task names if you are careful about avoiding namespace clashes by ensuring your tasks have unique names across all your different `__module__.pm` files which contain your tasks. To pull this off, simply remove the `package Your::Module::Name;` line form the `__module__.pm` file in each of your modules.
+Note the single colon, not double colon, between each of the path segments. Note also that when tasks are called by another task, they must also used this notation to fully qualify the task name. 
+11. The good news is you don't have to prefix task names if you are careful about avoiding namespace clashes by ensuring your tasks have unique names across all your different `__module__.pm` files containing your tasks. To pull this off, simply remove the `package Your::Module::Name;` line form the `__module__.pm` file from each of your modules you'd prefer to not prefix with the module name.
 
 ## Tip #2: Set up bash completions
 Tab completion allows you to quickly type in task names, group names, file names, host names, and environment names from the command line. You simply type in the first few letters of the name, hit the <TAB> key and bash will do it's best to finish typing in the rest of the name for you, or as much as it can until you type in another letter or two and hit <TAB> again.
