@@ -107,5 +107,5 @@ $server = $main::Server;  # creates a lexical (aka private) variable, `$server`,
 }
 ```
 3. Now you can simply drop `$server` into any task.
-4. Note that when performing a task on your local machine, the `$server` variable is '<local>'. 
+4. Note that when performing a task on your local machine, the `$server` variable is '&lt;local>'. 
 
