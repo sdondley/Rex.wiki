@@ -105,6 +105,6 @@ no warnings 'once';
 $server = $main::Server;  # creates a lexical (aka private) variable, `$server`, for convenience (less typing) 
 }
 ```
-3. Now you just use `$server` anywhere in your module to help control your logic.
+3. Now you can simply drop `$server` anywhere in your module code.
 
 
