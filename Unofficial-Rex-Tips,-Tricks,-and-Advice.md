@@ -94,7 +94,7 @@ The way arguments are passed into Rex tasks is a little...weird. Command line ar
 
 The Rex::Dondley::ProcessTaskArgs was created by yours truly to make processing these arguments a little less painful. You can easily set which arguments are required and set defaults for any arguments that aren't passed in. Appropriate errors are set if the passed arguments don't meet your criteria. You can think of this module as a specialized version of the Params::Validate perl module.
 
-See [Rex::Dondley::ProcessTaskArgs](https://metacpan.org/release/Rex-Dondley-ProcessTaskArgs)  for more details.
+See [Rex::Dondley::ProcessTaskArgs](https://metacpan.org/release/Rex-Dondley-ProcessTaskArgs) for more details on how the module works.
 
 ## Tip #5: Document arguments to your tasks using the `desc` function
 As most developers can bear witness, undocumented code is useless code even if you wrote it yourself. Unless you are blessed with mental superpowers, there's simply no way you are going to remember all the commands you wrote years, months, days, or even hours ago. So here's a quick hack to painlessly document your task arguments and make them easily accessible right from the command line.
