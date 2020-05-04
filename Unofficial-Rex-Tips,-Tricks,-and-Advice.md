@@ -86,28 +86,15 @@ complete -F _rex r
 ```
 3. Now save your file and open up a new bash process and you should now be able to do `r <partial_command><tab>` and perform rex bash completions from anywhere on your machine.
 
-## Tip #4: Set up a global `$Server` variable for use by all your modules
-It's often useful to know which server a task is operating on. In the spirit of DRY (don't repeat yourself), it may be worthwhile to set up a global `$Server` variable containing the string value of the server's host name you are performing a task on. This beats typing `connection->server->name` over and over in your code just to get the current server's name. Here's how to do it:
+## Tip #4: Use Rex::Dondley::ProcessTaskArgs to process arguments passed to your tasks
 
-1. In your top-level Rexfile (see Tip #1), add the following:
-```
-our $Server;   # uses an uppercase 'S' to indicate a global variable
+The way arguments are passed into Rex tasks is a little...weird. Command line argument with names, those preceded with a double dashed label (e.g. --arg_name=value), are passed to tasks with a hash reference. Unnamed arguments get passed in via an array reference. So your `@_` will looks something like this:
 
-# this task runs before any task
-before_task_start 'ALL' => sub {
-  $Server = $_[0]->server->[0]->name;
-};
-```
-2. Now, in each of the modules `require`d by your Rexfile, place the following at the top of the file before your tasks:
-```
-my $server;
-{
-no warnings 'once';
-$server = $main::Server;  # creates a lexical (aka private) variable, `$server`, for convenience (less typing) 
-}
-```
-3. Now you can simply drop `$server` into any task.
-4. Note that when performing a task on your local machine, the `$server` variable is '&lt;local>'. 
+`({ --arg1=value1 --arg2=value2 }, [ arg3, arg4 ])`.
+
+The Rex::Dondley::ProcessTaskArgs was created by yours truly to make processing these arguments a little less painful. You can easily set which arguments are required and set defaults for any arguments that aren't passed in. Appropriate errors are set if the passed arguments don't meet your criteria. You can think of this module as a specialized version of the Params::Validate perl module.
+
+See [Rex::Dondley::ProcessTaskArgs](https://metacpan.org/release/Rex-Dondley-ProcessTaskArgs)  for more details.
 
 ## Tip #5: Document arguments to your tasks using the `desc` function
 As most developers can bear witness, undocumented code is useless code even if you wrote it yourself. Unless you are blessed with mental superpowers, there's simply no way you are going to remember all the commands you wrote years, months, days, or even hours ago. So here's a quick hack to painlessly document your task arguments and make them easily accessible right from the command line.
